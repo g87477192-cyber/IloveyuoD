@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pergunta Importante, Dilma</title>
+    <style>
+        body {
+            background-color: #ffc0cb; /* Cor de fundo Rosa Claro */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Esconde corações que saem da tela */
+        }
+        h1 {
+            color: #8b0000; /* Vermelho escuro */
+            font-size: 3em;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        .botoes {
+            display: flex;
+            gap: 50px;
+        }
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative; /* Para o botão NÃO se mover */
+            z-index: 10;
+        }
+        #btn-sim {
+            background-color: #4CAF50; /* Verde */
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #btn-nao {
+            background-color: #f44336; /* Vermelho */
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: absolute; /* Permite movimentação */
+        }
+        
+        /* Efeito de Corações */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            transform: rotate(-45deg);
+            z-index: 5;
+            animation: float 5s ease-out infinite;
+            opacity: 0;
+        }
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            border-radius: 50%;
+        }
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+        .heart::after {
+            left: 10px;
+            top: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+            100% { transform: translateY(-1000px) rotate(-45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="pergunta">ACEITA NAMORAR COMIGO DILMA?</h1>
+    
+    <div class="botoes">
+        <button id="btn-sim" class="btn" onclick="respostaSim()">SIM</button>
+        <button id="btn-nao" class="btn" onmouseover="moverBotao()">NÃO</button>
+    </div>
+
+    <script>
+        const btnNao = document.getElementById('btn-nao');
+        const h1 = document.getElementById('pergunta');
+        const body = document.body;
+
+        // Função para mover o botão 'NÃO'
+        function moverBotao() {
+            // Garante que o botão só se move se não tiver sido clicado SIM
+            if (h1.innerText === "ACEITA NAMORAR COMIGO DILMA?") {
+                const maxX = window.innerWidth - btnNao.offsetWidth;
+                const maxY = window.innerHeight - btnNao.offsetHeight;
+                
+                // Gera uma nova posição aleatória
+                const newX = Math.floor(Math.random() * maxX);
+                const newY = Math.floor(Math.random() * maxY);
+
+                // Aplica a nova posição
+                btnNao.style.left = newX + 'px';
+                btnNao.style.top = newY + 'px';
+            }
+        }
+
+        // Função para a resposta SIM
+        function respostaSim() {
+            // Desativa a movimentação do NÃO
+            btnNao.style.display = 'none';
+
+            // Altera a mensagem
+            h1.innerText = "EU SABIA! VOCÊ ME FAZ A PESSOA MAIS FELIZ DO MUNDO! 💖";
+            h1.style.color = '#FF1493'; // Muda a cor da fonte para um rosa mais vibrante
+
+            // Cria e anima 30 corações
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Define posição inicial aleatória na largura da tela
+                heart.style.left = `${Math.random() * 100}vw`; 
+                // Define um atraso para não subirem todos juntos
+                heart.style.animationDelay = `${Math.random() * 2}s`;
+                // Define tamanho aleatório
+                heart.style.width = heart.style.height = `${Math.random() * 30 + 15}px`;
+
+                body.appendChild(heart);
+            }
+        }
+    </script>
+
+</body>
+</html>
